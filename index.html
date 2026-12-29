@@ -90,7 +90,7 @@ addEventListener("hashchange", () => show(true));
 show(false);
 document.querySelectorAll(".film").forEach((f) => {
   const v = f.querySelector("video");
-  f.querySelector("button").onclick = () => { f.classList.add("on"); v.controls = true; v.play(); v.focus(); };
+  f.querySelector("button").onclick = () => { f.classList.add("on"); v.controls = true; v.play().catch(() => {}); v.focus(); };
   v.onplay = () => document.querySelectorAll(".film video").forEach((o) => o !== v && o.pause());
 });
 // on a computer the game opens over the page; on a phone, or with ctrl/cmd, the link opens by itself
